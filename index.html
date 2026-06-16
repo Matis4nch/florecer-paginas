@@ -788,6 +788,8 @@
 
       </div>
 
+      <div class="books-grid" id="libros-dinamicos" style="margin-top:1.5rem;"></div>
+
       <div class="text-center fade-up" style="margin-top:2.5rem;">
         <a class="btn-wa" href="https://wa.me/5491157430620?text=Hola%20Mariela!%20Quisiera%20consultar%20por%20más%20libros%20🌸" target="_blank" rel="noopener">
           ¿Buscás algo especial? ¡Consultame por WhatsApp!
@@ -945,6 +947,40 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.1 });
     document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+    function cargarLibrosDinamicos() {
+      const libros = JSON.parse(localStorage.getItem('florecer_libros') || '[]');
+      const cont = document.getElementById('libros-dinamicos');
+      if (libros.length === 0) { cont.style.display = 'none'; return; }
+
+      cont.innerHTML = libros.map(l => {
+        const titulo = encodeURIComponent(`"${l.titulo}"`);
+        return `
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="${l.imagen ? `background-image:url('${l.imagen}');background-size:cover;background-position:center;` : 'background:#e8f5ed;'}">
+            ${!l.imagen ? '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;">📖</div>' : ''}
+            ${l.cancion ? '<span class="book-badge-cancion">🎵 Incluye canción</span>' : ''}
+          </div>
+          <div class="book-body">
+            <div class="book-meta">
+              ${l.edad ? `<span class="book-age">📅 ${l.edad}</span>` : ''}
+              ${l.tipo ? `<span class="book-tipo">${l.tipo}</span>` : ''}
+            </div>
+            <h3>${l.titulo}</h3>
+            ${l.autor ? `<p class="book-autor">${l.autor}</p>` : ''}
+            ${l.descripcion ? `<p>${l.descripcion}</p>` : ''}
+            <div class="book-footer">
+              <span class="book-precio">$${Number(l.precio).toLocaleString('es-AR')}</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20${titulo}" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      cont.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+    }
+
+    cargarLibrosDinamicos();
   </script>
 
 </body>
