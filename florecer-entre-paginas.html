@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Florecer entre Páginas – Literatura infantil seleccionada por la psicopedagoga Mariela Gaggiotti. Entregas sin cargo en Berazategui, Quilmes y Florencio Varela." />
+  <meta name="keywords" content="libros infantiles, psicopedagoga, lectura infantil, Berazategui, Quilmes, Florencio Varela, literatura infantil, lúdico ediciones" />
+  <meta property="og:title" content="Florecer entre Páginas – Libros infantiles seleccionados por una psicopedagoga" />
+  <meta property="og:description" content="Literatura infantil cuidadosamente seleccionada para acompañar el desarrollo de cada niño." />
+  <meta property="og:type" content="website" />
+  <title>Florecer entre Páginas | Libros Infantiles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde:    #5a9e6f;
+      --verde-cl: #e8f5ed;
+      --verde-md: #3d7a52;
+      --rosa:     #e8829a;
+      --rosa-cl:  #fde8ee;
+      --amarillo: #f5c842;
+      --amari-cl: #fef9e3;
+      --text:     #2d2d2d;
+      --text-s:   #5e5e5e;
+      --bg:       #fffef9;
+      --border:   #e0ddd4;
+      --radius:   16px;
+      --shadow:   0 4px 24px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,254,249,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: .6rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .6rem;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 52px; width: 52px;
+      object-fit: contain;
+    }
+    .nav-logo-text {
+      display: flex; flex-direction: column; line-height: 1.2;
+    }
+    .nav-logo-text strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--verde-md);
+    }
+    .nav-logo-text span {
+      font-size: .7rem; color: var(--text-s); font-weight: 600;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 1.25rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-s); font-size: .88rem; font-weight: 700;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--verde); }
+    .nav-cta {
+      background: var(--verde); color: #fff !important;
+      padding: .4rem 1.1rem; border-radius: 50px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--verde-md) !important; }
+    @media(max-width:640px){ .nav-links { display: none; } }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 92vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      background: linear-gradient(160deg, #f0faf3 0%, #fffef9 55%, #fde8ee28 100%);
+      position: relative; overflow: hidden;
+    }
+    .blob {
+      position: absolute; border-radius: 50%;
+      opacity: .15; filter: blur(70px); pointer-events: none;
+    }
+    .blob-1 { width: 500px; height: 500px; background: #5a9e6f; top: -100px; right: -120px; }
+    .blob-2 { width: 320px; height: 320px; background: #e8829a; bottom: -60px; left: -80px; }
+    .blob-3 { width: 220px; height: 220px; background: #f5c842; top: 45%; left: 48%; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--verde-cl); color: var(--verde-md);
+      font-size: .78rem; font-weight: 800;
+      padding: .35rem 1rem; border-radius: 50px;
+      margin-bottom: 1.25rem; letter-spacing: .04em;
+    }
+    .hero-logo {
+      width: 160px; height: 160px; object-fit: contain;
+      margin: 0 auto 1.5rem;
+      display: block;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 5vw, 3.4rem);
+      line-height: 1.2; color: var(--verde-md);
+      max-width: 680px; margin: 0 auto .75rem;
+    }
+    .hero h1 em { color: var(--rosa); font-style: normal; }
+    .hero-sub {
+      font-size: clamp(.92rem, 1.8vw, 1.1rem);
+      color: var(--text-s);
+      max-width: 500px; margin: 0 auto 2rem;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: .85rem; justify-content: center; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #25d366; color: #fff;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .98rem;
+      padding: .8rem 1.8rem; border-radius: 50px; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 18px rgba(37,211,102,.35);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.5); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: var(--verde-md);
+      border: 2px solid var(--verde);
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .98rem;
+      padding: .75rem 1.6rem; border-radius: 50px; text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline:hover { background: var(--verde); color: #fff; }
+    .hero-trust {
+      margin-top: 2.5rem;
+      display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+      font-size: .8rem; color: var(--text-s); font-weight: 700;
+    }
+    .trust-item { display: flex; align-items: center; gap: .3rem; }
+    .trust-item::before { content: '✓'; color: var(--verde); font-weight: 900; font-size: .9rem; }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 4.5rem 1.5rem; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--verde);
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+      line-height: 1.25; color: var(--verde-md);
+      margin-bottom: .9rem;
+    }
+    .section-sub {
+      font-size: .97rem; color: var(--text-s);
+      max-width: 540px; margin-bottom: 2.5rem; line-height: 1.65;
+    }
+
+    /* ─── BENEFICIOS ─── */
+    .benefits { background: #fff; }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem; margin-top: 2.5rem;
+    }
+    .benefit-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem 1.5rem;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .benefit-icon { font-size: 2.1rem; margin-bottom: .85rem; display: block; }
+    .benefit-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: .4rem; color: var(--verde-md); }
+    .benefit-card p { font-size: .88rem; color: var(--text-s); line-height: 1.6; }
+
+    /* ─── CATÁLOGO ─── */
+    .catalogo { background: var(--verde-cl); }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .book-card {
+      background: #fff; border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+      display: flex; flex-direction: column;
+    }
+    .book-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,.13); }
+    .book-img-wrap {
+      width: 100%; aspect-ratio: 3/4; overflow: hidden;
+      position: relative; background: #f5f5f0;
+      background-size: 200% 100%;
+      background-position: left center;
+      background-repeat: no-repeat;
+    }
+    .book-badge-cancion {
+      position: absolute; top: .6rem; right: .6rem;
+      background: var(--amarillo); color: #6b4a00;
+      font-size: .65rem; font-weight: 800;
+      padding: .25rem .6rem; border-radius: 50px;
+      letter-spacing: .03em;
+    }
+    .book-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
+    .book-meta { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .6rem; }
+    .book-age {
+      display: inline-block; background: var(--amari-cl); color: #a07800;
+      font-size: .68rem; font-weight: 800; padding: .18rem .6rem;
+      border-radius: 50px; letter-spacing: .02em;
+    }
+    .book-tipo {
+      display: inline-block; background: var(--azul-cl, #e4f0fb); color: #1a5fa0;
+      font-size: .68rem; font-weight: 800; padding: .18rem .6rem;
+      border-radius: 50px;
+    }
+    .book-card h3 {
+      font-size: .98rem; font-weight: 800; color: var(--verde-md);
+      margin-bottom: .25rem; line-height: 1.3;
+    }
+    .book-autor { font-size: .78rem; color: var(--text-s); margin-bottom: .4rem; font-weight: 600; }
+    .book-card p { font-size: .84rem; color: var(--text-s); line-height: 1.55; flex: 1; }
+    .book-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1rem; padding-top: .85rem;
+      border-top: 1px solid var(--border);
+    }
+    .book-precio { font-size: 1.05rem; font-weight: 800; color: var(--verde-md); }
+    .btn-book {
+      display: inline-flex; align-items: center; gap: .35rem;
+      background: var(--verde); color: #fff;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .82rem;
+      padding: .5rem 1rem; border-radius: 50px; text-decoration: none;
+      transition: background .2s; white-space: nowrap;
+    }
+    .btn-book:hover { background: var(--verde-md); }
+
+    /* ─── SOBRE MÍ ─── */
+    .sobre-mi { background: #fff; }
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3.5rem; align-items: center;
+    }
+    @media(max-width:700px){ .sobre-grid { grid-template-columns: 1fr; } }
+    .sobre-img-wrap {
+      border-radius: var(--radius); overflow: hidden;
+      aspect-ratio: 4/5; background: linear-gradient(135deg, var(--verde-cl), var(--rosa-cl));
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .sobre-img-wrap img {
+      width: 100%; height: 100%; object-fit: contain; padding: 1rem;
+    }
+    .credencial {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--verde-cl); color: var(--verde-md);
+      font-size: .76rem; font-weight: 800;
+      padding: .3rem .9rem; border-radius: 50px; margin-bottom: 1rem;
+    }
+    .sobre-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--verde-md); margin-bottom: .75rem;
+    }
+    .sobre-text p { color: var(--text-s); margin-bottom: .9rem; line-height: 1.7; }
+    .sobre-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .chip {
+      background: var(--verde-cl); color: var(--verde-md);
+      font-size: .8rem; font-weight: 700;
+      padding: .3rem .85rem; border-radius: 50px;
+    }
+
+    /* ─── LECTURA ─── */
+    .lectura { background: var(--rosa-cl); }
+    .lectura .section-title { color: #a0365a; }
+    .lectura .section-label { color: var(--rosa); }
+    .lectura-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 1rem; margin-top: 2.5rem;
+    }
+    .lectura-item {
+      background: #fff; border-radius: var(--radius);
+      padding: 1.5rem 1.25rem; text-align: center;
+      border: 1.5px solid #f3cdd8;
+      transition: transform .25s;
+    }
+    .lectura-item:hover { transform: translateY(-3px); }
+    .lectura-emoji { font-size: 2.2rem; display: block; margin-bottom: .6rem; }
+    .lectura-item h4 { font-size: .93rem; font-weight: 800; color: #a0365a; }
+
+    /* ─── TESTIMONIOS ─── */
+    .testimonios { background: #fff; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .testi-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      position: relative;
+    }
+    .testi-quote {
+      font-size: 3.5rem; line-height: 1; color: var(--verde-cl);
+      font-family: 'Playfair Display', serif;
+      position: absolute; top: .75rem; left: 1.25rem;
+    }
+    .testi-stars { color: var(--amarillo); font-size: 1rem; margin-bottom: .65rem; }
+    .testi-text {
+      font-size: .93rem; color: var(--text-s);
+      margin-bottom: 1.2rem; padding-top: 1.4rem; line-height: 1.65;
+    }
+    .testi-author { display: flex; align-items: center; gap: .75rem; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: .88rem; color: #fff; flex-shrink: 0;
+    }
+    .testi-author div p:first-child { font-weight: 800; font-size: .88rem; }
+    .testi-author div p:last-child { font-size: .76rem; color: var(--text-s); }
+
+    /* ─── ZONA ─── */
+    .zona { background: var(--amari-cl); }
+    .zona .section-title { color: #6b4a00; }
+    .zona .section-label { color: #c08800; }
+    .zona-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem; margin-top: 2rem;
+    }
+    .zona-item {
+      background: #fff; border-radius: var(--radius);
+      padding: 1.5rem; text-align: center;
+      border: 2px solid var(--amarillo);
+    }
+    .zona-item span { font-size: 2.2rem; display: block; margin-bottom: .5rem; }
+    .zona-item strong { font-size: 1.05rem; color: #6b4a00; font-weight: 800; }
+
+    /* ─── CONTACTO ─── */
+    .contacto { background: var(--verde); color: #fff; text-align: center; }
+    .contacto .section-label { color: rgba(255,255,255,.7); }
+    .contacto .section-title { color: #fff; }
+    .contacto .section-sub { color: rgba(255,255,255,.85); margin: 0 auto 2rem; }
+    .contacto-logo {
+      width: 130px; height: 130px; object-fit: contain;
+      margin: 0 auto 1.5rem; display: block;
+    }
+    .contacto-btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .btn-wa-lg {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: #fff; color: var(--verde-md);
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+      padding: .85rem 2rem; border-radius: 50px; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-wa-lg:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.2); }
+    .btn-ig {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: rgba(255,255,255,.15); color: #fff;
+      border: 2px solid rgba(255,255,255,.5);
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+      padding: .8rem 2rem; border-radius: 50px; text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-ig:hover { background: rgba(255,255,255,.25); }
+    .contacto-info {
+      margin-top: 2rem;
+      display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;
+      font-size: .88rem; color: rgba(255,255,255,.8); font-weight: 700;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--verde-md); color: rgba(255,255,255,.75);
+      text-align: center; padding: 1.5rem; font-size: .82rem;
+    }
+    footer a { color: rgba(255,255,255,.85); text-decoration: none; }
+
+    /* ─── WA FLOTANTE ─── */
+    .wa-float {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+      width: 62px; height: 62px; border-radius: 50%;
+      background: #25d366; display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(37,211,102,.6);
+      animation: pulse-wa 2.5s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); animation: none; box-shadow: 0 6px 32px rgba(37,211,102,.7); }
+    .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,.55); }
+      50%       { box-shadow: 0 4px 36px rgba(37,211,102,.85), 0 0 0 10px rgba(37,211,102,.12); }
+    }
+    .wa-tooltip {
+      position: absolute; right: 72px; top: 50%; transform: translateY(-50%);
+      background: #fff; color: var(--text); font-size: .78rem; font-weight: 700;
+      padding: .4rem .9rem; border-radius: 50px; white-space: nowrap;
+      box-shadow: 0 2px 12px rgba(0,0,0,.12); opacity: 0; pointer-events: none;
+      transition: opacity .2s;
+    }
+    .wa-float:hover .wa-tooltip { opacity: 1; }
+
+    /* ─── ANIMACIONES ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── HELPERS ─── */
+    .azul-cl { background: #e4f0fb; }
+    .text-center { text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">
+      <img src="images/logo.jpg" alt="Florecer entre Páginas" />
+      <div class="nav-logo-text">
+        <strong>Florecer entre Páginas</strong>
+        <span>Literatura Infantil</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#contacto" class="nav-cta">Consultar</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div style="position:relative; z-index:1;">
+      <img class="hero-logo" src="images/logo.jpg" alt="Florecer entre Páginas" />
+      <div class="hero-badge">✦ Seleccionados por una psicopedagoga</div>
+      <h1>Libros que ayudan a crecer, <em>imaginar</em> y aprender</h1>
+      <p class="hero-sub">Literatura infantil cuidadosamente seleccionada por una psicopedagoga para acompañar el desarrollo de cada niño.</p>
+      <div class="hero-btns">
+        <a class="btn-wa" href="https://wa.me/5491157430620?text=Hola%20Mariela!%20Me%20interesa%20consultar%20por%20los%20libros%20infantiles%20🌸" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Consultar por WhatsApp
+        </a>
+        <a class="btn-outline" href="#catalogo">📚 Ver catálogo</a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-item">Entrega sin cargo en Berazategui</span>
+        <span class="trust-item">Quilmes y Florencio Varela</span>
+        <span class="trust-item">Selección profesional</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="benefits" id="beneficios">
+    <div class="container">
+      <p class="section-label fade-up">¿Por qué elegirnos?</p>
+      <h2 class="section-title fade-up">Cada libro, una elección con propósito</h2>
+      <p class="section-sub fade-up">No son libros elegidos al azar. Cada título pasa por un criterio profesional antes de llegar a tus manos.</p>
+      <div class="benefits-grid">
+        <div class="benefit-card fade-up">
+          <span class="benefit-icon">🎓</span>
+          <h3>Selección profesional</h3>
+          <p>Cada libro es elegido por una psicopedagoga con criterio clínico y pedagógico, pensando en el desarrollo de cada etapa.</p>
+        </div>
+        <div class="benefit-card fade-up">
+          <span class="benefit-icon">📖</span>
+          <h3>Fomento de la lectura</h3>
+          <p>Libros que enganchan, que despiertan curiosidad y que hacen que los chicos pidan leer una y otra vez.</p>
+        </div>
+        <div class="benefit-card fade-up">
+          <span class="benefit-icon">🧠</span>
+          <h3>Desarrollo emocional y cognitivo</h3>
+          <p>Títulos que trabajan emociones, vocabulario, comprensión y vínculos de manera lúdica y natural.</p>
+        </div>
+        <div class="benefit-card fade-up">
+          <span class="benefit-icon">🛵</span>
+          <h3>Entregas sin cargo</h3>
+          <p>Llegamos hasta tu puerta en Berazategui, Quilmes y Florencio Varela sin costo adicional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="catalogo" id="catalogo">
+    <div class="container">
+      <p class="section-label fade-up">📚 Catálogo</p>
+      <h2 class="section-title fade-up">Libros que recomiendo con el corazón</h2>
+      <p class="section-sub fade-up">Una selección de títulos para diferentes edades. Consultame por disponibilidad, stock y precios actualizados.</p>
+      <div class="books-grid">
+
+        <!-- 0: Concierto en Taza -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image0.jpeg')">
+            <span class="book-badge-cancion">🎵 Incluye canción</span>
+          </div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 Inicial</span>
+              <span class="book-tipo">Cartoné</span>
+            </div>
+            <h3>Concierto en Taza</h3>
+            <p class="book-autor">Faby Pavela</p>
+            <p>Libro en cartoné con código QR para descargar la canción. Ideal para los más pequeños.</p>
+            <div class="book-footer">
+              <span class="book-precio">$21.500</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Concierto%20en%20Taza%22%20🎵" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1: El niño más grande del mundo -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image1.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 0 a 3 años</span>
+              <span class="book-tipo">Cartoné</span>
+            </div>
+            <h3>El niño más grande del mundo</h3>
+            <p class="book-autor">Carlos Higuera</p>
+            <p>Libro en cartoné para bebés y niños de 0 a 3 años. Ilustraciones coloridas y estimulantes.</p>
+            <div class="book-footer">
+              <span class="book-precio">$21.500</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22El%20niño%20más%20grande%20del%20mundo%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: Vacaciones de a Cuatro -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image2.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 7/8 años</span>
+              <span class="book-tipo">Tapa rústica</span>
+            </div>
+            <h3>Vacaciones de a Cuatro</h3>
+            <p class="book-autor">Diego Javier Rojas / Mariano Martín</p>
+            <p>40 páginas · 21x23 cm. Colección Palabras mágicas. Ideal para los primeros lectores.</p>
+            <div class="book-footer">
+              <span class="book-precio">$22.900</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Vacaciones%20de%20a%20Cuatro%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3: Ivo en la Galera -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image3.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 Nivel inicial</span>
+              <span class="book-tipo">Tapa blanda</span>
+            </div>
+            <h3>Ivo en la Galera</h3>
+            <p class="book-autor">Liza Porcelli Piussi / Ana Sanfelippo</p>
+            <p>La historia de Ivo, que quiere integrarse al grupo. Trabaja el vínculo social y la inclusión.</p>
+            <div class="book-footer">
+              <span class="book-precio">$20.900</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Ivo%20en%20la%20Galera%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: Crayones -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image4.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 2/3 años</span>
+              <span class="book-tipo">Tapa dura</span>
+            </div>
+            <h3>Crayones</h3>
+            <p class="book-autor">Carlos Higuera</p>
+            <p>22x22 cm. Colección Burbujas de papel. Estimula el reconocimiento de colores y la creatividad.</p>
+            <div class="book-footer">
+              <span class="book-precio">$28.000</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Crayones%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5: Anita -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image5.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 Inicial</span>
+              <span class="book-tipo">Tapa dura</span>
+            </div>
+            <h3>Anita, el hada que no podía volar</h3>
+            <p class="book-autor">Andy Martínez Mingo / Marina Haller</p>
+            <p>32 páginas · 22x22 cm. Letra imprenta mayúscula. Colección Burbujas de papel.</p>
+            <div class="book-footer">
+              <span class="book-precio">$28.000</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Anita%20el%20hada%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6: Contame más -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image6.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 3 años</span>
+              <span class="book-tipo">Tapa rústica</span>
+            </div>
+            <h3>Contame más</h3>
+            <p class="book-autor">Yael Frankel</p>
+            <p>20x20 cm. Letra imprenta mayúscula. Colección Huellas de elefante. Para los que quieren seguir escuchando historias.</p>
+            <div class="book-footer">
+              <span class="book-precio">$20.900</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Contame%20más%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7: Color, Color -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image7.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 3 años</span>
+              <span class="book-tipo">Tapa rústica</span>
+            </div>
+            <h3>Color, Color…</h3>
+            <p class="book-autor">Marina Haller</p>
+            <p>20x20 cm. Letra imprenta mayúscula. Colección Huellas de elefante. Aprende los colores jugando.</p>
+            <div class="book-footer">
+              <span class="book-precio">$20.900</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Color%20Color%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8: Papalote -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image8.jpeg')">
+            <span class="book-badge-cancion">🎵 Incluye canción</span>
+          </div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 Inicial</span>
+              <span class="book-tipo">Cartoné</span>
+            </div>
+            <h3>Papalote</h3>
+            <p class="book-autor">Verónica Álvarez Rivera / Faby Pavela</p>
+            <p>Libro en cartoné con código QR para descargar la canción. Imaginación y música para los más chiquitos.</p>
+            <div class="book-footer">
+              <span class="book-precio">$21.500</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Papalote%22%20🪁" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9: Cuentan en el gallinero -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image9.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 3 años</span>
+              <span class="book-tipo">Tapa rústica</span>
+            </div>
+            <h3>Cuentan en el gallinero</h3>
+            <p class="book-autor">Eugenia Román / Luciana Feito</p>
+            <p>20x20 cm. Letra imprenta mayúscula. Colección Huellas de elefante. Humor y narrativa para los pequeños lectores.</p>
+            <div class="book-footer">
+              <span class="book-precio">$20.900</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Cuentan%20en%20el%20gallinero%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10: No puedo esperar -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image10.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 3 años</span>
+              <span class="book-tipo">Tapa rústica</span>
+            </div>
+            <h3>¡No puedo esperar!</h3>
+            <p class="book-autor">Daniela Zeitune / Sol Linero</p>
+            <p>32 páginas · 17x24 cm. Colección Montaña de palabras. Trabaja la tolerancia a la frustración y la espera.</p>
+            <div class="book-footer">
+              <span class="book-precio">$19.700</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22No%20puedo%20esperar%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11: Yo vivo en una casita -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image11.jpeg')">
+            <span class="book-badge-cancion">🎵 Incluye canción</span>
+          </div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 Inicial</span>
+              <span class="book-tipo">Cartoné</span>
+            </div>
+            <h3>Yo vivo en una casita</h3>
+            <p class="book-autor">Verónica Álvarez Rivera / Faby Pavela</p>
+            <p>Libro en cartoné con código QR para descargar la canción. Trabaja el hogar y la familia.</p>
+            <div class="book-footer">
+              <span class="book-precio">$21.500</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Yo%20vivo%20en%20una%20casita%22%20🏡" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12: Tía Roberta necesita anteojos -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image12.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 3 años</span>
+              <span class="book-tipo">Tapa rústica</span>
+            </div>
+            <h3>Tía Roberta necesita anteojos</h3>
+            <p class="book-autor">Javiera Gutiérrez / Adriana Keselman</p>
+            <p>20x20 cm. 2da. edición. Colección Huellas de elefante. Un cuento entrañable sobre las diferencias.</p>
+            <div class="book-footer">
+              <span class="book-precio">$20.900</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Tía%20Roberta%20necesita%20anteojos%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 13: Brujería en la escuela -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image13.jpeg')"></div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 3 años</span>
+              <span class="book-tipo">Tapa blanda</span>
+            </div>
+            <h3>Brujería en la escuela</h3>
+            <p class="book-autor">Sol Silvestre / Mariano Martín</p>
+            <p>Serena descubre que es bruja cuando le hablan de poesía en la escuela. Imaginación desbordante.</p>
+            <div class="book-footer">
+              <span class="book-precio">$22.600</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Brujería%20en%20la%20escuela%22%20🧙" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14: Se me antoja -->
+        <div class="book-card fade-up">
+          <div class="book-img-wrap" style="background-image:url('images/image14.jpeg')">
+            <span class="book-badge-cancion">🎵 Incluye canción</span>
+          </div>
+          <div class="book-body">
+            <div class="book-meta">
+              <span class="book-age">📅 Inicial</span>
+              <span class="book-tipo">Cartoné</span>
+            </div>
+            <h3>Se me antoja</h3>
+            <p class="book-autor">Verónica Álvarez Rivera / Faby Pavela</p>
+            <p>Libro en cartoné con código QR para descargar la canción. Para los más curiosos y antojados.</p>
+            <div class="book-footer">
+              <span class="book-precio">$21.500</span>
+              <a class="btn-book" href="https://wa.me/5491157430620?text=Hola!%20Me%20interesa%20%22Se%20me%20antoja%22" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center fade-up" style="margin-top:2.5rem;">
+        <a class="btn-wa" href="https://wa.me/5491157430620?text=Hola%20Mariela!%20Quisiera%20consultar%20por%20más%20libros%20🌸" target="_blank" rel="noopener">
+          ¿Buscás algo especial? ¡Consultame por WhatsApp!
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="sobre-mi" id="sobre-mi">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-img-wrap fade-up">
+          <img src="images/logo.jpg" alt="Florecer entre Páginas - Mariela Gaggiotti" />
+        </div>
+        <div class="sobre-text fade-up">
+          <div class="credencial">✦ Psicopedagoga Matriculada</div>
+          <h2>Hola, soy Mariela Gaggiotti</h2>
+          <p>Como psicopedagoga, selecciono materiales que promueven el desarrollo, la imaginación, el lenguaje y el vínculo entre adultos y niños a través de la lectura.</p>
+          <p>Creo que un buen libro en el momento justo puede transformar la vida de un chico. Por eso cada título que ofrezco está pensado con cuidado, amor y criterio profesional.</p>
+          <p style="color: var(--verde-md); font-weight:700;">Estoy disponible para asesorarte y ayudarte a encontrar el libro ideal para el niño que querés acompañar.</p>
+          <div class="sobre-chips">
+            <span class="chip">📚 Lectura</span>
+            <span class="chip">🧠 Aprendizaje</span>
+            <span class="chip">💚 Desarrollo emocional</span>
+            <span class="chip">🎓 Psicopedagogía</span>
+            <span class="chip">👨‍👩‍👧 Familia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS DE LA LECTURA -->
+  <section class="lectura">
+    <div class="container">
+      <p class="section-label fade-up">✨ Por qué leer importa</p>
+      <h2 class="section-title fade-up">Leer es mucho más que pasar páginas</h2>
+      <p class="section-sub fade-up" style="color:#7a3050;">La lectura en la infancia tiene un impacto profundo que acompaña a los chicos toda la vida.</p>
+      <div class="lectura-grid">
+        <div class="lectura-item fade-up"><span class="lectura-emoji">🗣️</span><h4>Estimula el lenguaje</h4></div>
+        <div class="lectura-item fade-up"><span class="lectura-emoji">🎨</span><h4>Favorece la creatividad</h4></div>
+        <div class="lectura-item fade-up"><span class="lectura-emoji">💞</span><h4>Fortalece el vínculo familiar</h4></div>
+        <div class="lectura-item fade-up"><span class="lectura-emoji">📝</span><h4>Amplía el vocabulario</h4></div>
+        <div class="lectura-item fade-up"><span class="lectura-emoji">🌌</span><h4>Desarrolla la imaginación</h4></div>
+        <div class="lectura-item fade-up"><span class="lectura-emoji">💭</span><h4>Ayuda a expresar emociones</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="testimonios" id="testimonios">
+    <div class="container">
+      <p class="section-label fade-up">💬 Familias que ya leyeron</p>
+      <h2 class="section-title fade-up">Lo que dicen las familias</h2>
+      <div class="testi-grid">
+        <div class="testi-card fade-up">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Mariela nos recomendó el libro perfecto para que mi hijo pudiera hablar de sus miedos. Lo leyó tres veces seguidas y pedía que se lo leyéramos antes de dormir. ¡Una joya!</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#5a9e6f;">LM</div>
+            <div>
+              <p>Laura M.</p>
+              <p>Mamá de Santino, 4 años · Quilmes</p>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card fade-up">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Como docente de primer grado le pregunté a Mariela qué libros usar para trabajar emociones. Me recomendó títulos increíbles. Los usé en clase y los chicos se engancharon enseguida.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#e8829a;">CP</div>
+            <div>
+              <p>Claudia P.</p>
+              <p>Docente de primaria · Berazategui</p>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card fade-up">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Le regalé uno de sus libros recomendados a mi sobrina por su cumpleaños y me dijeron que desde entonces pregunta cuándo viene el libro nuevo. ¡La calidad es otro nivel!</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#c08800;">RG</div>
+            <div>
+              <p>Romina G.</p>
+              <p>Tía de Valentina, 6 años · Florencio Varela</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONA DE ENTREGAS -->
+  <section class="zona" id="zona">
+    <div class="container">
+      <p class="section-label fade-up">🛵 Zona de entrega</p>
+      <h2 class="section-title fade-up">Llegamos hasta tu puerta, sin cargo</h2>
+      <p class="section-sub fade-up" style="color:#7a5a00;">Si vivís en alguna de estas zonas, la entrega no tiene costo adicional.</p>
+      <div class="zona-grid">
+        <div class="zona-item fade-up"><span>🏡</span><strong>Berazategui</strong></div>
+        <div class="zona-item fade-up"><span>🏡</span><strong>Quilmes</strong></div>
+        <div class="zona-item fade-up"><span>🏡</span><strong>Florencio Varela</strong></div>
+      </div>
+      <p class="text-center fade-up" style="margin-top:1.5rem; color:#7a5a00; font-size:.9rem; font-weight:700;">
+        ¿No estás en estas zonas? Consultame de todas formas, ¡buscamos una solución! 😊
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="container">
+      <img class="contacto-logo" src="images/logo.jpg" alt="Florecer entre Páginas" />
+      <p class="section-label fade-up">📩 Hablemos</p>
+      <h2 class="section-title fade-up" style="max-width:520px; margin:0 auto .75rem;">¿No sabés qué libro elegir? ¡Yo te ayudo!</h2>
+      <p class="section-sub fade-up">Contame la edad del niño y qué querés trabajar. Te recomiendo el libro ideal sin costo ni compromiso.</p>
+      <div class="contacto-btns fade-up">
+        <a class="btn-wa-lg" href="https://wa.me/5491157430620?text=Hola%20Mariela!%20Quiero%20consultar%20por%20libros%20infantiles%20🌸" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Escribirme por WhatsApp
+        </a>
+        <a class="btn-ig" href="https://instagram.com/marielagaggiotti.psicope" target="_blank" rel="noopener">
+          📸 Ver Instagram
+        </a>
+      </div>
+      <div class="contacto-info fade-up">
+        <span>📱 11 5743-0620</span>
+        <span>📸 @marielagaggiotti.psicope</span>
+        <span>🛵 Entrega sin cargo en Berazategui, Quilmes y Florencio Varela</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Florecer entre Páginas · Psicopedagoga Mariela Gaggiotti</p>
+    <p style="margin-top:.35rem;">
+      <a href="https://wa.me/5491157430620" target="_blank" rel="noopener">WhatsApp</a> ·
+      <a href="https://instagram.com/marielagaggiotti.psicope" target="_blank" rel="noopener">Instagram</a>
+    </p>
+  </footer>
+
+  <!-- WA FLOTANTE -->
+  <a class="wa-float" href="https://wa.me/5491157430620?text=Hola%20Mariela!%20Me%20interesa%20consultar%20por%20los%20libros%20🌸" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-tooltip">¡Consultame!</span>
+  </a>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
